@@ -643,7 +643,6 @@ async function redirectToCoreNet(res, accountId) {
             message: "Unable to redirect to CoreNet."
         });
     }
-}
 
 /* =========================================================
 LINKING CODE HELPERS
