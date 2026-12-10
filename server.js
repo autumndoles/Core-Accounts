@@ -637,7 +637,6 @@ async function redirectToCoreNet(res, accountId) {
             success: false,
             message: "Unable to redirect to CoreNet."
         });
-    }
 
 /* =========================================================
 LINKING CODE HELPERS
