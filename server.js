@@ -602,31 +602,15 @@ CORENET REDIRECT
 ========================================================= */
 
 async function redirectToCoreNet(res, accountId) {
-    try {
-        const handoffToken =
-            await createHandoffTokenForAccount(accountId);
-
-        const redirectURL =
-            CORENET_URL.replace(/\/+$/, "") +
-            "/?handoff=" +
-            encodeURIComponent(handoffToken);
-
-        return res.json({
-            success: true,
-            redirectUrl: redirectURL
-        });
-
-    } catch (error) {
-        console.error("CoreNet handoff creation error:", error);
-
-        return res.status(500).json({
-            success: false,
-            message: "Unable to complete CoreNet login."
-        });
-    }
+  try {
+    const handoff = await createHandoffTokenForAccount(accountId);
+    const redirectURL = CORENET_URL.replace(/\/+$/, "") + "/?handoff=" + encodeURIComponent(handoff.token);
+    return res.json({ success: true, redirectUrl: redirectURL });
+  } catch (error) {
+    console.error("CoreNet handoff creation error:", error);
+    return res.status(500).json({ success: false, message: "Unable to complete CoreNet login." });
+  }
 }
-
-
 
 /* =========================================================
 LINKING CODE HELPERS
