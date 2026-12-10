@@ -1635,12 +1635,7 @@ app.post(
                 String(
 
                     req.body.password || ""
-if (req.query.returnTo === "corenet") {
-    return redirectToCoreNet(
-        res,
-        account.id
-    );
-}
+
                 );
 
 
@@ -1836,7 +1831,12 @@ if (req.query.returnTo === "corenet") {
             const account =
                 result.rows[0];
 
-
+if (req.query.returnTo === "corenet") {
+    return redirectToCoreNet(
+        res,
+        account.id
+    );
+}
             const sessionToken =
 
                 await createSession(
@@ -2012,12 +2012,7 @@ app.post(
 
                     ]
 
-                );if (req.query.returnTo === "corenet") {
-    return redirectToCoreNet(
-        res,
-        account.id
-    );
-}
+                );
 
 
             const account =
@@ -2063,7 +2058,12 @@ app.post(
                 });
 
             }
-
+if (req.query.returnTo === "corenet") {
+    return redirectToCoreNet(
+        res,
+        account.id
+    );
+}
 
             const sessionToken =
 
