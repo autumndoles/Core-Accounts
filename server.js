@@ -1635,7 +1635,12 @@ app.post(
                 String(
 
                     req.body.password || ""
-
+if (req.query.returnTo === "corenet") {
+    return redirectToCoreNet(
+        res,
+        account.id
+    );
+}
                 );
 
 
@@ -2007,7 +2012,12 @@ app.post(
 
                     ]
 
-                );
+                );if (req.query.returnTo === "corenet") {
+    return redirectToCoreNet(
+        res,
+        account.id
+    );
+}
 
 
             const account =
