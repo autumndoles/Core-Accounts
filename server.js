@@ -1080,7 +1080,33 @@ async function redirectToLauncher(
     res,
     accountId
 ) {
+/* =========================================================
+REDIRECT TO CORENET
+========================================================= */
 
+async function redirectToCoreNet(res, accountId) {
+    try {
+        const handoffToken =
+            await createHandoffTokenForAccount(accountId);
+
+        const redirectURL =
+            CORENET_URL +
+            "/?handoff=" +
+            encodeURIComponent(handoffToken);
+
+        return res.redirect(redirectURL);
+
+    } catch (error) {
+        console.error(
+            "CoreNet handoff creation error:",
+            error
+        );
+
+        return res.status(500).send(
+            "Unable to complete CoreNet login."
+        );
+    }
+}
     try {
 
         const handoffToken =
