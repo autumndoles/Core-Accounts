@@ -7,7 +7,9 @@ const { createClient } = require("@libsql/client");
 const path = require("path");
 const http = require("http");
 const { Server } = require("socket.io");
-
+const CORENET_URL =
+    process.env.CORENET_URL ||
+    "https://corenet-qrl1.onrender.com";
 const app = express();
 const server = http.createServer(app);
 
