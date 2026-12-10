@@ -627,10 +627,6 @@ async function redirectToCoreNet(res, accountId) {
 }
 
 
-        return res.status(500).json({
-            success: false,
-            message: "Unable to redirect to CoreNet."
-        });
 
 /* =========================================================
 LINKING CODE HELPERS
