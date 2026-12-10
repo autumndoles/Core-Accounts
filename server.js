@@ -596,12 +596,6 @@ async function redirectToLauncher(res, accountId) {
             error
         );
 
-        return res.status(500).json({
-            success: false,
-            message: "Unable to redirect to Core Launcher."
-        });
-    }
-}
 
 /* =========================================================
 CORENET REDIRECT
