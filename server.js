@@ -632,11 +632,6 @@ async function redirectToCoreNet(res, accountId) {
     }
 }
 
-     catch (error) {
-        console.error(
-            "CoreNet redirect error:",
-            error
-        );
 
         return res.status(500).json({
             success: false,
