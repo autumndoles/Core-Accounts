@@ -611,12 +611,10 @@ async function redirectToCoreNet(res, accountId) {
     try {
         const handoff =
             await createHandoffTokenForAccount(accountId);
-
-        const redirectURL =
-            CORENET_URL +
-            "/?handoff=" +
-            encodeURIComponent(handoff.token);
-
+const redirectURL =
+    CORENET_URL.replace(/\/+$/, "") +
+    "/?handoff=" +
+    encodeURIComponent(handoffToken);
         return res.json({
             success: true,
             redirectUrl: redirectURL
