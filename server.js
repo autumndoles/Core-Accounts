@@ -609,16 +609,28 @@ CORENET REDIRECT
 
 async function redirectToCoreNet(res, accountId) {
     try {
-        const handoff =
+        const handoffToken =
             await createHandoffTokenForAccount(accountId);
-const redirectURL =
-    CORENET_URL.replace(/\/+$/, "") +
-    "/?handoff=" +
-    encodeURIComponent(handoffToken);
+
+        const redirectURL =
+            CORENET_URL.replace(/\/+$/, "") +
+            "/?handoff=" +
+            encodeURIComponent(handoffToken);
+
         return res.json({
             success: true,
             redirectUrl: redirectURL
         });
+
+    } catch (error) {
+        console.error("CoreNet handoff creation error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to complete CoreNet login."
+        });
+    }
+}
 
     } catch (error) {
         console.error(
