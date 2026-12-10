@@ -632,7 +632,7 @@ async function redirectToCoreNet(res, accountId) {
     }
 }
 
-    } catch (error) {
+     catch (error) {
         console.error(
             "CoreNet redirect error:",
             error
