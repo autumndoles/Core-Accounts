@@ -576,25 +576,15 @@ LAUNCHER REDIRECT
 ========================================================= */
 
 async function redirectToLauncher(res, accountId) {
-    try {
-        const handoff =
-            await createHandoffTokenForAccount(accountId);
-
-        const redirectURL =
-            LAUNCHER_URL +
-            "/?handoff=" +
-            encodeURIComponent(handoff.token);
-
-        return res.json({
-            success: true,
-            redirectUrl: redirectURL
-        });
-
-    } catch (error) {
-        console.error(
-            "Launcher redirect error:",
-            error
-        );
+  try {
+    const handoff = await createHandoffTokenForAccount(accountId);
+    const redirectURL = LAUNCHER_URL + "/?handoff=" + encodeURIComponent(handoff.token);
+    return res.json({ success: true, redirectUrl: redirectURL });
+  } catch (error) {
+    console.error("Launcher redirect error:", error);
+    return res.status(500).json({ success: false, message: "Unable to complete Launcher login." });
+  }
+}
 
 
 /* =========================================================
